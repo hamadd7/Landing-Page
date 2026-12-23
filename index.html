@@ -3,126 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THEATRE | Website Experience</title>
+<meta name="theme-color" content="#090a10">
+<title>THEATRE — Premium Digital Experience</title>
+
 <style>
 :root{
-  --red:#a83243;
-  --red2:#c84b59;
-  --brown:#684333;
-  --bg:#08090b;
-  --panel:#17191e;
-  --border:#50302c;
+  --bg:#090a10;
+  --surface:#11141d;
+  --surface2:#181d29;
+  --red:#c72d4b;
+  --red2:#f05270;
+  --white:#f5f5f8;
+  --muted:#9299aa;
+  --border:#303747;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:#08090b;
-  color:#f5e8df;
-  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
   overflow-x:hidden;
 }
+button{font:inherit}
 header{
-  height:66px;
-  background:#101216;
-  border-bottom:1px solid #482528;
+  height:76px;
+  padding:0 6%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  padding:0 25px;
+  justify-content:space-between;
+  background:#0c0e15;
+  border-bottom:1px solid #292e3b;
 }
 .logo{
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.logo span{color:var(--red2)}
-.status{font-size:11px;color:#bda7a0}
-.toolbar{
-  background:#121419;
-  border-bottom:1px solid #382322;
-  padding:12px;
-  display:flex;
-  gap:9px;
-  justify-content:center;
-  flex-wrap:wrap;
-}
-input{
-  width:min(500px,65vw);
-  padding:12px;
-  background:#090707;
-  border:1px solid #563532;
-  color:white;
-  border-radius:6px;
-}
-button{
-  padding:11px 17px;
-  border:1px solid #70413b;
-  background:#241716;
-  color:white;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:600;
-}
-button.active,button.connect{
-  background:var(--red);
-  border-color:var(--red);
-}
-button:hover{background:#9c2636}
-.theatre{
-  background:
-  radial-gradient(ellipse at 50% 20%,#4c2522 0%,#211311 35%,#090707 78%);
-  padding:28px 0 45px;
-  min-height:90vh;
-}
-.heading{text-align:center;margin-bottom:23px}
-.heading h2{
-  font-size:25px;
-  letter-spacing:4px;
-  margin:0;
-}
-.heading p{font-size:11px;color:#b79e92}
-.redline{
-  height:2px;width:90px;
-  background:var(--red2);
-  margin:12px auto;
-  box-shadow:0 0 15px var(--red);
-}
-.viewport{
-  width:100%;
-  overflow:hidden;
-}
-.canvas{
-  width:1320px;
-  margin:auto;
-  transform-origin:top left;
-}
-.ad{
-  background:linear-gradient(130deg,#191b20,#202329,#15171b);
-  border:1px dashed #65515a;
-  min-height:100px;
-  border-radius:7px;
   display:flex;
   align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  position:relative;
-  color:#e3c6b6;
-  text-align:center;
-  font-size:13px;
-  overflow:hidden;
-  padding:10px;
+  gap:11px;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:3px;
 }
+.logo-mark{
+  width:36px;
+  height:36px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  background:linear-gradient(145deg,#ed4969,#8e1733);
+  box-shadow:0 5px 22px #d52d503c;
+  font-size:20px;
+}
+.logo span{color:var(--red2)}
+.status{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#b5bdca;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.status i{
+  width:7px;height:7px;
+  background:#4bd49a;
+  border-radius:50%;
+  box-shadow:0 0 10px #4bd49a;
+}
+.toolbar{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  padding:15px;
+  background:#0e1018;
+  border-bottom:1px solid #252b37;
+}
+.toolbar button{
+  padding:10px 21px;
+  border:1px solid #343b4b;
+  border-radius:7px;
+  background:#171b25;
+  color:#aeb5c3;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  cursor:pointer;
+  transition:.2s;
+}
+.toolbar button.active{
+  color:white;
+  border-color:var(--red);
+  background:linear-gradient(135deg,#a51e3c,#e44765);
+  box-shadow:0 5px 20px #c52e4b30;
+}
+.theatre{
+  min-height:90vh;
+  padding:48px 0 65px;
+  background:
+    radial-gradient(ellipse at 50% 0%,#351421 0%,transparent 44%),
+    linear-gradient(180deg,#0d0f17,#090a10 75%);
+}
+.heading{
+  text-align:center;
+  padding:0 15px;
+  margin-bottom:36px;
+}
+.eyebrow{
+  color:var(--red2);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:4px;
+  margin-bottom:13px;
+}
+.heading h1{
+  margin:0;
+  font-size:34px;
+  font-weight:900;
+  letter-spacing:5px;
+}
+.redline{
+  width:76px;
+  height:3px;
+  margin:17px auto;
+  border-radius:5px;
+  background:linear-gradient(90deg,var(--red),var(--red2));
+  box-shadow:0 0 20px #ed496950;
+}
+.heading p{
+  margin:0;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+}
+.viewport{width:100%}
+.canvas{
+  width:calc(100% - 48px);
+  max-width:1320px;
+  margin:auto;
+}
+.ad{
+  position:relative;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  overflow:hidden;
+  text-align:center;
+  padding:28px 15px;
+  color:#c3c9d4;
+  background:
+    radial-gradient(ellipse at 50% 0%,#252b3a 0%,transparent 75%),
+    linear-gradient(145deg,#171b25,#10131b);
+  border:1px dashed #596276;
+  border-radius:11px;
+  box-shadow:inset 0 0 35px #0004,0 10px 28px #0003;
+  transition:border-color .2s,transform .2s;
+}
+.ad:hover{
+  border-color:var(--red2);
+}
+.ad b{
+  color:#f3f4f7;
+  font-size:14px;
+  letter-spacing:1.5px;
+}
+.ad small{
+  color:#929bad;
+  font-size:10px;
+  letter-spacing:1px;
+}
+<<<<<<< HEAD
 .ad b{color:#d58a8a;font-size:16px;margin-bottom:9px}
 .ad small{color:#ad8d80;font-size:12px}
 .ad:hover{border-color:#ff6876;box-shadow:0 0 18px #a8324355}
 .ad iframe{max-width:100%}
 .ad-link{color:inherit;text-decoration:none;cursor:pointer}
 .ad-link:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+=======
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 .adtag{
   position:absolute;
-  top:6px;left:8px;
-  font-size:9px;color:#ff7777;
+  top:12px;
+  left:13px;
+  padding:5px 9px;
+  color:white;
+  background:#a92240;
+  border-radius:4px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:1px;
 }
+<<<<<<< HEAD
 .page-top-ad{height:92px;min-height:92px;border-radius:0;padding:0}
 .pre-theatre-ad{width:min(1320px,100%);height:92px;min-height:92px;margin:18px auto}
 .page-bottom-ad{width:100%;height:602px;min-height:602px;margin:22px auto 0;padding:0}
@@ -130,61 +203,110 @@ button:hover{background:#9c2636}
 .ad-07{width:322px;max-width:100%;height:52px;min-height:52px;padding:0}
 .ad-08{grid-column:1/-1;width:min(730px,100%);height:92px;min-height:92px;justify-self:center;padding:0}
 .ad-09{width:302px;max-width:100%;height:252px;min-height:252px;justify-self:center;padding:0}
+=======
+.ad-icon{
+  color:#e64b69;
+  font-size:25px;
+  opacity:.9;
+}
+.top-ad{
+  width:min(970px,100%);
+  min-height:145px;
+  margin:0 auto 28px;
+}
+.top-ad b{font-size:17px}
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 .main-layout{
   display:grid;
   grid-template-columns:180px minmax(0,1fr) 180px;
-  gap:18px;
+  gap:19px;
+  align-items:stretch;
 }
-.side{
-  display:flex;
-  flex-direction:column;
-  gap:18px;
+.side .ad{
+  height:100%;
+  min-height:610px;
 }
+<<<<<<< HEAD
 .side .ad{height:430px;min-height:430px;padding:0}
+=======
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 .stage{min-width:0}
 .frame{
-  background:linear-gradient(145deg,#343941,#18100f 35%,#424751 75%,#140e0d);
-  border:3px solid #515965;
   padding:13px;
-  border-radius:14px;
-  box-shadow:0 0 0 5px #170f0e,
-  0 0 35px #a8324322,
-  0 20px 60px #000;
+  border:1px solid #41495a;
+  border-radius:15px;
+  background:linear-gradient(145deg,#202532,#11141d);
+  box-shadow:0 0 0 5px #11131b,0 20px 60px #0008,0 0 35px #c52e4b18;
 }
 .framebar{
+  height:35px;
   display:flex;
+  align-items:center;
   justify-content:space-between;
-  padding:6px 5px 12px;
-  font-size:11px;
-  color:#d9b6a8;
+  gap:8px;
+  padding:0 7px 10px;
+  color:#aeb7c7;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.3px;
 }
+.live{color:#4bd49a}
 .screen{
-  height:550px;
-  background:#050505;
-  border:3px solid #100b0b;
-  overflow:hidden;
-  border-radius:4px;
+  height:535px;
   display:flex;
+  align-items:center;
   justify-content:center;
+  overflow:hidden;
+  position:relative;
+  border:1px solid #41485a;
+  border-radius:7px;
+  background:
+    radial-gradient(ellipse at center,#252c3d,#10131c 72%);
 }
+.screen:before,.screen:after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px solid #ffffff08;
+  border-radius:50%;
+}
+.screen:after{width:420px;height:420px}
 .screen-ad{
+  position:relative;
+  z-index:1;
   width:100%;
   height:100%;
-  background:radial-gradient(ellipse at center,#40201f,#100b0b 75%);
   display:flex;
-  justify-content:center;
   align-items:center;
-  position:relative;
+  justify-content:center;
+  background:linear-gradient(135deg,transparent 49.8%,#ffffff05 50%,transparent 50.2%);
 }
+.screen-ad .adtag{top:16px;left:16px}
 .ad-content{text-align:center;padding:20px}
-.ad-symbol{font-size:55px;color:#c84b59}
-.ad-content h2{letter-spacing:5px;color:#d58a8a;font-size:25px}
-.ad-content p{color:#d4b5a8;font-size:13px;letter-spacing:2px}
-.ad-content small{color:#a8877c}
-.screen.mobile iframe{
-  width:390px;
-  flex:none;
+.ad-symbol{
+  display:block;
+  margin-bottom:18px;
+  color:var(--red2);
+  font-size:62px;
+  text-shadow:0 0 30px #ed496960;
 }
+.ad-content h2{
+  margin:0 0 15px;
+  font-size:30px;
+  letter-spacing:5px;
+}
+.ad-content p{
+  color:#aeb7c7;
+  font-size:12px;
+  letter-spacing:2px;
+}
+.ad-content small{
+  color:var(--red2);
+  font-size:10px;
+  letter-spacing:2px;
+}
+<<<<<<< HEAD
 .inside-ad{height:92px;min-height:92px;margin-top:12px;padding:0}
 .bottom-grid{
   display:grid;
@@ -193,66 +315,282 @@ button:hover{background:#9c2636}
   margin-top:17px;
 }
 .bottom-grid .ad{margin:0 auto}
+=======
+.bottom-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  margin-top:17px;
+}
+.bottom-grid .ad{min-height:145px}
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 .stats{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  background:#1b100f;
-  border:1px solid #57332d;
-  margin-top:22px;
-  border-radius:8px;
-  padding:22px;
-  text-align:center;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:13px;
+  margin:30px 0;
 }
-.stats strong{font-size:21px;color:#ed625e}
-.stats small{display:block;color:#bda69c;margin-top:5px}
+.stats>div{
+  min-height:94px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:#141823;
+  border:1px solid #2b3241;
+  border-radius:10px;
+}
+.stats strong{
+  color:var(--red2);
+  font-size:25px;
+}
+.stats small{
+  color:#9ca5b5;
+  font-size:9px;
+  letter-spacing:1.3px;
+}
+.section-title{
+  margin:35px 0 16px;
+  color:#dce0e8;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.section-title span{color:var(--red2)}
 .lower{
-  margin-top:22px;
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:15px;
   align-items:start;
 }
+<<<<<<< HEAD
 .lower .ad{height:125px;min-height:125px}
 .lower .ad-08{height:92px;min-height:92px}
 .lower .ad-09{height:252px;min-height:252px}
+=======
+.lower .ad{min-height:155px}
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 footer{
-  padding:24px;
-  background:#100b0b;
-  border-top:1px solid #4a2728;
+  padding:28px 15px;
   text-align:center;
-  color:#a78e85;
-  font-size:12px;
+  color:#858d9e;
+  background:#090b11;
+  border-top:1px solid #272d39;
+  font-size:10px;
+  letter-spacing:2px;
+}
+footer span{color:var(--red2)}
+
+/* MOBILE PREVIEW */
+.canvas.mobile-preview{
+  max-width:430px;
+}
+.canvas.mobile-preview .main-layout{
+  grid-template-columns:minmax(0,1fr);
+}
+.canvas.mobile-preview .side .ad{
+  min-height:150px;
+  height:150px;
+}
+.canvas.mobile-preview .screen{height:470px}
+.canvas.mobile-preview .stats{grid-template-columns:repeat(2,1fr)}
+.canvas.mobile-preview .lower{grid-template-columns:repeat(2,minmax(0,1fr))}
+.canvas.mobile-preview .top-ad{min-height:120px}
+.canvas.mobile-preview .frame{padding:9px}
+.canvas.mobile-preview .ad-content h2{font-size:23px}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+  .main-layout{
+    grid-template-columns:145px minmax(0,1fr) 145px;
+    gap:12px;
+  }
+  .side .ad{min-height:540px}
+  .screen{height:460px}
 }
 @media(max-width:700px){
-  header{padding:0 12px}
-  .logo{font-size:17px}
-  .status{font-size:9px}
-  .toolbar{gap:6px}
-  button{padding:9px 11px;font-size:11px}
-  input{width:100%}
-  .theatre{padding-top:22px}
-  .heading h2{font-size:18px}
-  .viewport{width:100%}
-  .canvas{margin:0;transform-origin:top left}
+  header{height:64px;padding:0 15px}
+  .logo{font-size:18px;letter-spacing:2px}
+  .logo-mark{width:31px;height:31px}
+  .status{font-size:8px;letter-spacing:1px}
+  .theatre{padding:32px 0 45px}
+  .heading{margin-bottom:25px}
+  .heading h1{font-size:23px;letter-spacing:2px}
+  .heading p{font-size:9px;letter-spacing:1px}
+  .canvas{width:calc(100% - 24px)}
+  .canvas:not(.mobile-preview) .main-layout{
+    grid-template-columns:1fr;
+  }
+  .canvas:not(.mobile-preview) .side .ad{
+    height:145px;
+    min-height:145px;
+  }
+  .top-ad{min-height:120px;margin-bottom:15px}
+  .frame{padding:8px}
+  .framebar{font-size:8px}
+  .screen{height:390px}
+  .bottom-grid{gap:9px}
+  .bottom-grid .ad{min-height:125px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+  .lower{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .lower .ad{min-height:135px}
+  .ad b{font-size:12px}
 }
+
+
+/* ===== ORIGINAL THEATRE DESIGN - ALL SCREEN SIZES ===== */
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  overflow:hidden!important;
+}
+header{height:54px;min-height:54px;padding:0 3%}
+.toolbar{height:42px;min-height:42px;padding:4px 10px}
+.toolbar button{padding:8px 16px}
+footer{display:none}
+
+.theatre{
+  height:calc(100dvh - 54px);
+  min-height:0;
+  padding:8px 0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.heading{margin:0 0 8px;padding:0 8px}
+.eyebrow{font-size:8px;margin-bottom:5px;letter-spacing:2px}
+.heading h1{font-size:clamp(17px,2.5vw,29px);letter-spacing:3px}
+.redline{margin:6px auto;width:50px;height:2px}
+.heading p{font-size:8px;letter-spacing:1px}
+
+.viewport{flex:1;min-height:0;overflow:hidden}
+.canvas{
+  width:calc(100% - 24px);
+  max-width:1440px;
+  height:100%;
+  display:grid;
+  grid-template-rows:.65fr 2.35fr .48fr .12fr .68fr;
+  gap:7px;
+}
+.top-ad{
+  width:100%;
+  min-height:0;
+  height:100%;
+  margin:0;
+}
+.main-layout{
+  min-height:0;
+  grid-template-columns:17% minmax(0,1fr) 17%;
+  gap:8px;
+}
+.side,.stage{min-width:0;min-height:0}
+.side .ad{height:100%;min-height:0}
+.stage{
+  display:grid;
+  grid-template-rows:minmax(0,1fr) .38fr;
+  gap:7px;
+}
+.frame{
+  min-height:0;
+  height:100%;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+}
+.framebar{height:23px;min-height:23px;padding:0 5px 5px;font-size:8px}
+.screen{height:auto;min-height:0;flex:1}
+.bottom-grid{min-height:0;margin:0;gap:7px}
+.bottom-grid .ad{height:100%;min-height:0}
+.stats{min-height:0;margin:0;gap:7px}
+.stats>div{min-height:0;height:100%;gap:4px}
+.stats strong{font-size:clamp(14px,2vw,22px)}
+.stats small{font-size:7px}
+.section-title{margin:0;font-size:8px;align-self:center}
+.lower{min-height:0;gap:7px}
+.lower .ad{height:100%;min-height:0}
+.ad{padding:8px 5px;gap:5px;border-radius:8px}
+.ad b{font-size:clamp(8px,1vw,12px);letter-spacing:.5px}
+.ad small{font-size:clamp(7px,.7vw,9px)}
+.ad-icon{font-size:17px}
+.adtag{top:5px;left:5px;padding:3px 5px;font-size:7px}
+.ad-content{padding:8px}
+.ad-symbol{font-size:clamp(25px,4vw,48px);margin-bottom:7px}
+.ad-content h2{font-size:clamp(12px,2vw,24px);letter-spacing:2px}
+.ad-content p{font-size:8px;margin:6px 0}
+.ad-content small{font-size:7px}
+
+/* Phone: same three-column layout, compact sizing */
+@media(max-width:700px){
+  header{height:48px;min-height:48px;padding:0 10px}
+  .logo{font-size:16px;letter-spacing:1px}
+  .logo-mark{width:28px;height:28px}
+  .status{font-size:6px;letter-spacing:.5px;gap:4px}
+  .toolbar{height:38px;min-height:38px}
+  .toolbar button{font-size:8px;padding:7px 12px}
+  .theatre{
+    height:calc(100dvh - 48px);
+    padding:6px 0;
+  }
+  .heading{margin-bottom:6px}
+  .eyebrow{font-size:7px}
+  .heading h1{font-size:17px;letter-spacing:2px}
+  .heading p{font-size:7px}
+  .canvas{
+    width:calc(100% - 12px);
+    grid-template-rows:.58fr 2.25fr .42fr .12fr .58fr;
+    gap:5px;
+  }
+  .main-layout{grid-template-columns:17% minmax(0,1fr) 17%;gap:5px}
+  .stage{grid-template-rows:minmax(0,1fr) .34fr;gap:5px}
+  .frame{padding:5px}
+  .framebar{height:18px;min-height:18px;font-size:6px;letter-spacing:.4px}
+  .bottom-grid{gap:5px}
+  .stats{gap:4px}
+  .stats>div{border-radius:6px}
+  .stats strong{font-size:13px}
+  .stats small{font-size:5px;letter-spacing:.3px}
+  .section-title{font-size:6px;letter-spacing:1px}
+  .lower{gap:5px}
+  .ad{padding:5px 2px;gap:4px;border-radius:6px}
+  .ad b{font-size:7px;letter-spacing:0}
+  .ad small{font-size:6px;letter-spacing:0}
+  .ad-icon{font-size:12px}
+  .adtag{font-size:6px;top:3px;left:3px;padding:2px 3px}
+  .ad-content{padding:4px}
+  .ad-symbol{font-size:25px;margin-bottom:4px}
+  .ad-content h2{font-size:12px;letter-spacing:1px}
+  .ad-content p{font-size:6px;letter-spacing:.5px}
+  .ad-content small{font-size:6px}
+}
+
+/* Mobile preview button keeps the same composition */
+.canvas.mobile-preview{
+  max-width:430px;
+}
+
 </style>
 </head>
-<body>
 
+<<<<<<< HEAD
 <div class="ad page-top-ad">
  <span class="adtag">AD 01 · FULL-WIDTH BANNER</span>
  <script data-cfasync="false" src="https://abscloud.org/1/158a98ddd469718b7f6b75311fce092d"></script>
 </div>
 
+=======
+<body>
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 <header>
- <div class="logo">◈ <span>THEATRE</span></div>
- <div class="status">● PREMIUM EXPERIENCE</div>
+  <div class="logo">
+    <div class="logo-mark">◈</div>
+    <div>THE<span>ATRE</span></div>
+  </div>
+  <div class="status"><i></i> PREMIUM EXPERIENCE</div>
 </header>
 
-<div class="toolbar">
- <button id="desk" class="active" onclick="preview('desktop')">DESKTOP</button>
- <button id="mob" onclick="preview('mobile')">MOBILE</button>
-</div>
+
 
 <a class="ad ad-link pre-theatre-ad" href="https://araplhn.org/4/d62f0e499582cea2672d5b7acc48b662" target="_blank" rel="noopener noreferrer">
  <span class="adtag">AD 02 · BEFORE THE THEATRE</span>
@@ -261,6 +599,7 @@ footer{
 </a>
 
 <section class="theatre">
+<<<<<<< HEAD
  <div class="heading">
   <h2>THE DIGITAL THEATRE</h2>
   <div class="redline"></div>
@@ -294,9 +633,121 @@ footer{
         <p>YOUR MAIN SCREEN AD SPACE</p>
         <small>THE DIGITAL THEATRE</small>
        </div>
+=======
+  <div class="heading">
+    <div class="eyebrow">THE NEXT GENERATION DISPLAY</div>
+    <h1>THE DIGITAL THEATRE</h1>
+    <div class="redline"></div>
+    <p>YOUR WEBSITE. YOUR SCREEN. YOUR EXPERIENCE.</p>
+  </div>
+
+  <div class="viewport">
+    <div class="canvas" id="canvas">
+
+      <div class="ad top-ad">
+        <span class="adtag">AD 01</span>
+        <span class="ad-icon">◈</span>
+        <b>TOP BANNER ADVERTISEMENT</b>
+        <small>970 × 145 DISPLAY SPACE</small>
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
       </div>
-     </div>
+
+      <div class="main-layout">
+
+        <aside class="side">
+          <div class="ad">
+            <span class="adtag">AD 02</span>
+            <span class="ad-icon">◇</span>
+            <b>LEFT SIDE DISPLAY</b>
+            <small>180 × 610 AD SPACE</small>
+          </div>
+        </aside>
+
+        <main class="stage">
+          <div class="frame">
+            <div class="framebar">
+              <span>◉ THEATRE SCREEN</span>
+              <span>CHERRY EDITION</span>
+              <span class="live">● LIVE</span>
+            </div>
+            <div class="screen" id="screen">
+              <div class="screen-ad">
+                <span class="adtag">AD 04</span>
+                <div class="ad-content">
+                  <span class="ad-symbol">◈</span>
+                  <h2>ADVERTISEMENT</h2>
+                  <p>YOUR MAIN SCREEN AD SPACE</p>
+                  <small>AD UNIT 04 · LARGE DISPLAY</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bottom-grid">
+            <div class="ad">
+              <span class="adtag">AD 05</span>
+              <span class="ad-icon">◇</span>
+              <b>SCREEN BOTTOM 01</b>
+              <small>WIDE BANNER SPACE</small>
+            </div>
+            <div class="ad">
+              <span class="adtag">AD 06</span>
+              <span class="ad-icon">◇</span>
+              <b>SCREEN BOTTOM 02</b>
+              <small>WIDE BANNER SPACE</small>
+            </div>
+          </div>
+        </main>
+
+        <aside class="side">
+          <div class="ad">
+            <span class="adtag">AD 07</span>
+            <span class="ad-icon">◇</span>
+            <b>RIGHT SIDE DISPLAY</b>
+            <small>180 × 610 AD SPACE</small>
+          </div>
+        </aside>
+
+      </div>
+
+      <div class="stats">
+        <div><strong>01</strong><small>THEATRE SCREEN</small></div>
+        <div><strong>10</strong><small>AD POSITIONS</small></div>
+        <div><strong>02</strong><small>PREVIEW MODES</small></div>
+        <div><strong>24/7</strong><small>DIGITAL EXPERIENCE</small></div>
+      </div>
+
+      <div class="section-title"><span>✦</span> ADDITIONAL ADVERTISEMENT SPACES</div>
+
+      <div class="lower">
+        <div class="ad">
+          <span class="adtag">AD 03</span>
+          <span class="ad-icon">◇</span>
+          <b>AD UNIT 03</b>
+          <small>DISPLAY BANNER</small>
+        </div>
+        <div class="ad">
+          <span class="adtag">AD 08</span>
+          <span class="ad-icon">◇</span>
+          <b>AD UNIT 08</b>
+          <small>DISPLAY BANNER</small>
+        </div>
+        <div class="ad">
+          <span class="adtag">AD 09</span>
+          <span class="ad-icon">◇</span>
+          <b>AD UNIT 09</b>
+          <small>FOOTER BANNER</small>
+        </div>
+        <div class="ad">
+          <span class="adtag">AD 10</span>
+          <span class="ad-icon">◇</span>
+          <b>AD UNIT 10</b>
+          <small>FOOTER BANNER</small>
+        </div>
+      </div>
+
     </div>
+<<<<<<< HEAD
 
     <div class="ad inside-ad">
      <span class="adtag">AD 03 · BELOW THE THEATRE SCREEN</span>
@@ -392,6 +843,9 @@ footer{
 
  </div>
  </div>
+=======
+  </div>
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 </section>
 
 <div class="ad page-bottom-ad">
@@ -409,37 +863,28 @@ footer{
 </div>
 
 <footer>
- THEATRE © 2026 · BLACK / CHERRY / BROWN EDITION
+  THEATRE © 2026 · CRAFTED FOR A <span>PREMIUM</span> EXPERIENCE
 </footer>
 
 <script>
-const canvas=document.getElementById('canvas');
-const viewport=document.getElementById('viewport');
-const screen=document.getElementById('screen');
-let mode='desktop';
-
-function scaleCanvas(){
- const scale=Math.min(1,viewport.clientWidth/1320);
- canvas.style.transform=`scale(${scale})`;
- viewport.style.height=(canvas.scrollHeight*scale)+'px';
-}
+const canvas = document.getElementById('canvas');
 
 function preview(type){
- mode=type;
- document.getElementById('desk').classList.toggle('active',type==='desktop');
- document.getElementById('mob').classList.toggle('active',type==='mobile');
-
- // Desktop-style theatre remains visible in both modes.
- // Mobile mode changes the website preview inside the theatre.
- screen.classList.toggle('mobile',type==='mobile');
- scaleCanvas();
+  const mobile = type === 'mobile';
+  canvas.classList.toggle('mobile-preview', mobile);
+  document.getElementById('desk').classList.toggle('active', !mobile);
+  document.getElementById('mob').classList.toggle('active', mobile);
 }
 
+<<<<<<< HEAD
 
 window.addEventListener('resize',scaleCanvas);
 window.addEventListener('load',scaleCanvas);
 new ResizeObserver(scaleCanvas).observe(canvas);
 preview('desktop');
+=======
+preview(window.matchMedia('(max-width:700px)').matches ? 'mobile' : 'desktop');
+>>>>>>> 8159fc0 (Update responsive theatre landing page)
 </script>
 </body>
 </html>
