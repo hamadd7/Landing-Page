@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THEATRE | Website Experience</title>
+<style>
+:root{
+  --red:#a83243;
+  --red2:#c84b59;
+  --brown:#684333;
+  --bg:#08090b;
+  --panel:#17191e;
+  --border:#50302c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#08090b;
+  color:#f5e8df;
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+header{
+  height:66px;
+  background:#101216;
+  border-bottom:1px solid #482528;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 25px;
+}
+.logo{
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.logo span{color:var(--red2)}
+.status{font-size:11px;color:#bda7a0}
+.toolbar{
+  background:#121419;
+  border-bottom:1px solid #382322;
+  padding:12px;
+  display:flex;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+input{
+  width:min(500px,65vw);
+  padding:12px;
+  background:#090707;
+  border:1px solid #563532;
+  color:white;
+  border-radius:6px;
+}
+button{
+  padding:11px 17px;
+  border:1px solid #70413b;
+  background:#241716;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+button.active,button.connect{
+  background:var(--red);
+  border-color:var(--red);
+}
+button:hover{background:#9c2636}
+.theatre{
+  background:
+  radial-gradient(ellipse at 50% 20%,#4c2522 0%,#211311 35%,#090707 78%);
+  padding:28px 0 45px;
+  min-height:90vh;
+}
+.heading{text-align:center;margin-bottom:23px}
+.heading h2{
+  font-size:25px;
+  letter-spacing:4px;
+  margin:0;
+}
+.heading p{font-size:11px;color:#b79e92}
+.redline{
+  height:2px;width:90px;
+  background:var(--red2);
+  margin:12px auto;
+  box-shadow:0 0 15px var(--red);
+}
+.viewport{
+  width:100%;
+  overflow:hidden;
+}
+.canvas{
+  width:1320px;
+  margin:auto;
+  transform-origin:top left;
+}
+.ad{
+  background:linear-gradient(130deg,#191b20,#202329,#15171b);
+  border:1px dashed #65515a;
+  min-height:100px;
+  border-radius:7px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  position:relative;
+  color:#e3c6b6;
+  text-align:center;
+  font-size:13px;
+  overflow:hidden;
+  padding:10px;
+}
+.ad b{color:#d58a8a;font-size:16px;margin-bottom:9px}
+.ad small{color:#ad8d80;font-size:12px}\n.ad:hover{border-color:#ff6876;box-shadow:0 0 18px #a8324355}
+.adtag{
+  position:absolute;
+  top:6px;left:8px;
+  font-size:9px;color:#ff7777;
+}
+.top-ad{height:125px;margin-bottom:22px}
+.main-layout{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr) 180px;
+  gap:18px;
+}
+.side{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.side .ad{height:430px;min-height:430px}
+.stage{min-width:0}
+.frame{
+  background:linear-gradient(145deg,#343941,#18100f 35%,#424751 75%,#140e0d);
+  border:3px solid #515965;
+  padding:13px;
+  border-radius:14px;
+  box-shadow:0 0 0 5px #170f0e,
+  0 0 35px #a8324322,
+  0 20px 60px #000;
+}
+.framebar{
+  display:flex;
+  justify-content:space-between;
+  padding:6px 5px 12px;
+  font-size:11px;
+  color:#d9b6a8;
+}
+.screen{
+  height:550px;
+  background:#050505;
+  border:3px solid #100b0b;
+  overflow:hidden;
+  border-radius:4px;
+  display:flex;
+  justify-content:center;
+}
+.screen-ad{
+  width:100%;
+  height:100%;
+  background:radial-gradient(ellipse at center,#40201f,#100b0b 75%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+.ad-content{text-align:center;padding:20px}
+.ad-symbol{font-size:55px;color:#c84b59}
+.ad-content h2{letter-spacing:5px;color:#d58a8a;font-size:25px}
+.ad-content p{color:#d4b5a8;font-size:13px;letter-spacing:2px}
+.ad-content small{color:#a8877c}
+.screen.mobile iframe{
+  width:390px;
+  flex:none;
+}
+.inside-ad{height:65px;margin-top:12px}
+.bottom-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:17px;
+}
+.bottom-grid .ad{height:125px;min-height:125px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  background:#1b100f;
+  border:1px solid #57332d;
+  margin-top:22px;
+  border-radius:8px;
+  padding:22px;
+  text-align:center;
+}
+.stats strong{font-size:21px;color:#ed625e}
+.stats small{display:block;color:#bda69c;margin-top:5px}
+.lower{
+  margin-top:22px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+.lower .ad{height:125px;min-height:125px}
+footer{
+  padding:24px;
+  background:#100b0b;
+  border-top:1px solid #4a2728;
+  text-align:center;
+  color:#a78e85;
+  font-size:12px;
+}
+@media(max-width:700px){
+  header{padding:0 12px}
+  .logo{font-size:17px}
+  .status{font-size:9px}
+  .toolbar{gap:6px}
+  button{padding:9px 11px;font-size:11px}
+  input{width:100%}
+  .theatre{padding-top:22px}
+  .heading h2{font-size:18px}
+  .viewport{width:100%}
+  .canvas{margin:0;transform-origin:top left}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">◈ <span>THEATRE</span></div>
+ <div class="status">● PREMIUM EXPERIENCE</div>
+</header>
+
+<div class="toolbar">
+ <button id="desk" class="active" onclick="preview('desktop')">DESKTOP</button>
+ <button id="mob" onclick="preview('mobile')">MOBILE</button>
+</div>
+
+<section class="theatre">
+ <div class="heading">
+  <h2>THE DIGITAL THEATRE</h2>
+  <div class="redline"></div>
+  <p>YOUR WEBSITE. YOUR SCREEN. YOUR EXPERIENCE.</p>
+ </div>
+
+ <div class="viewport" id="viewport">
+ <div class="canvas" id="canvas">
+
+  <div class="ad top-ad">
+   <span class="adtag">AD 01</span>
+   <b>ADVERTISEMENT UNIT 01</b>
+   Top Banner · 970 × 90
+  </div>
+
+  <div class="main-layout">
+
+   <aside class="side">
+    <div class="ad">
+     <span class="adtag">AD 02</span>
+     <b>AD UNIT 02</b>LEFT SIDE
+     <small>160 × 260</small>
+    </div>
+
+   </aside>
+
+   <main class="stage">
+    <div class="frame">
+     <div class="framebar">
+      <span>● THEATRE SCREEN</span>
+      <span>CHERRY EDITION</span>
+      <span>● LIVE</span>
+     </div>
+     <div class="screen" id="screen">
+      <div class="screen-ad">
+       <span class="adtag">AD 04</span>
+       <div class="ad-content">
+        <span class="ad-symbol">◈</span>
+        <h2>ADVERTISEMENT</h2>
+        <p>YOUR MAIN SCREEN AD SPACE</p>
+        <small>AD UNIT 04 · LARGE DISPLAY</small>
+       </div>
+      </div>
+     </div>
+    </div>
+
+    <div class="bottom-grid">
+     <div class="ad">
+      <span class="adtag">AD 05</span>
+      <b>AD UNIT 05</b>SCREEN BOTTOM
+     </div>
+     <div class="ad">
+      <span class="adtag">AD 06</span>
+      <b>AD UNIT 06</b>SCREEN BOTTOM
+     </div>
+    </div>
+
+   </main>
+
+   <aside class="side">
+    <div class="ad">
+     <span class="adtag">AD 07</span>
+     <b>AD UNIT 07</b>RIGHT SIDE
+     <small>160 × 260</small>
+    </div>
+
+   </aside>
+
+  </div>
+
+  <div class="stats">
+   <div><strong>01</strong><small>THEATRE SCREEN</small></div>
+   <div><strong>10</strong><small>AD POSITIONS</small></div>
+   <div><strong>2</strong><small>PREVIEW MODES</small></div>
+   <div><strong>24/7</strong><small>EXPERIENCE</small></div>
+  </div>
+
+  <div class="lower">
+   <div class="ad"><span class="adtag">AD 08</span><b>AD UNIT 08</b>AD BANNER</div>
+   <div class="ad"><span class="adtag">AD 03</span><b>AD UNIT 03</b>AD BANNER</div>
+   <div class="ad">
+    <span class="adtag">AD 09</span>
+    <b>AD UNIT 09</b>FOOTER BANNER
+   </div>
+   <div class="ad">
+    <span class="adtag">AD 10</span>
+    <b>AD UNIT 10</b>FOOTER BANNER
+   </div>
+   <div class="ad">
+    <b>THEATRE NETWORK</b>
+    <small>Advertisement Space</small>
+   </div>
+  </div>
+
+ </div>
+ </div>
+</section>
+
+<footer>
+ THEATRE © 2026 · BLACK / CHERRY / BROWN EDITION
+</footer>
+
+<script>
+const canvas=document.getElementById('canvas');
+const viewport=document.getElementById('viewport');
+const screen=document.getElementById('screen');
+let mode='desktop';
+
+function scaleCanvas(){
+ const scale=Math.min(1,viewport.clientWidth/1320);
+ canvas.style.transform=`scale(${scale})`;
+ viewport.style.height=(canvas.scrollHeight*scale)+'px';
+}
+
+function preview(type){
+ mode=type;
+ document.getElementById('desk').classList.toggle('active',type==='desktop');
+ document.getElementById('mob').classList.toggle('active',type==='mobile');
+
+ // Desktop-style theatre remains visible in both modes.
+ // Mobile mode changes the website preview inside the theatre.
+ screen.classList.toggle('mobile',type==='mobile');
+ scaleCanvas();
+}
+
+
+// SMARTLINK CONFIGURATION
+// Replace this value with your actual SmartLink URL.
+const SMARTLINK_URL = "PASTE_YOUR_SMARTLINK_HERE";
+
+// All advertisement units open the configured SmartLink on click.
+document.querySelectorAll('.ad').forEach((ad)=>{
+  ad.setAttribute('role','link');
+  ad.setAttribute('tabindex','0');
+  ad.setAttribute('aria-label','Sponsored advertisement');
+  ad.addEventListener('click',()=>{
+    if(!SMARTLINK_URL.startsWith('https://') &&
+       !SMARTLINK_URL.startsWith('http://')){
+      alert('Please add your SmartLink URL in the code.');
+      return;
+    }
+    window.open(SMARTLINK_URL,'_blank','noopener,noreferrer');
+  });
+  ad.addEventListener('keydown',(e)=>{
+    if(e.key==='Enter' || e.key===' '){
+      e.preventDefault();
+      ad.click();
+    }
+  });
+});
+
+window.addEventListener('resize',scaleCanvas);
+window.addEventListener('load',scaleCanvas);
+new ResizeObserver(scaleCanvas).observe(canvas);
+preview('desktop');
+</script>
+</body>
+</html>
